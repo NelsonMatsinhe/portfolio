@@ -15,6 +15,7 @@ export const siteInfo = {
 export interface Project {
   id: string;
   title: string;
+  label: string;
   type: string;
   short: string;
   description: string;
@@ -22,24 +23,53 @@ export interface Project {
   tech: string[];
   features: string[];
   url?: string;
-  image?: string;
+  previews?: string[];
   images?: string[];
 }
 
 export const projects: Project[] = [
   {
-    id: "informacao-publica-tempo", title: "Informação Pública Tempo", type: "Portal de informação",
+    id: "versalmovie", label: "VersalMovie", title: "VersalMovie", type: "Aplicação móvel",
+    short: "Criei uma aplicação móvel para pesquisar filmes e séries, ver trailers e guardar favoritos.",
+    description: "O VersalMovie consulta o catálogo do TMDB e apresenta informação sobre filmes e séries.",
+    contribution: "Desenvolvi a aplicação em React Native e integrei a API do TMDB para obter os dados dos filmes e das séries.",
+    tech: ["React Native"],
+    features: ["Pesquisa de filmes e séries", "Detalhes e elenco", "Consulta de trailers", "Gestão de favoritos"],
+    previews: ["/portfolio/projects/previews/versalmovie-1.webp", "/portfolio/projects/previews/versalmovie-2.webp", "/portfolio/projects/previews/versalmovie-3.webp"],
+    images: ["/portfolio/projects/versalmovie/Screenshot%20From%202026-10-08%2012-49-11.png", "/portfolio/projects/versalmovie/Screenshot%20From%202026-10-08%2012-49-29.png", "/portfolio/projects/versalmovie/Screenshot%20From%202026-10-08%2012-49-50.png", "/portfolio/projects/versalmovie/Screenshot%20From%202026-10-08%2012-50-07.png"],
+  },
+  {
+    id: "dashboard-tempo", label: "Painel unificado", title: "Painel unificado", type: "Plataforma interna",
+    short: "Reuni a gestão de quatro plataformas num só painel para a equipa gerir conteúdos, utilizadores e estatísticas.",
+    description: "O painel centraliza a administração dos portais Tempo, Kipekee, InvesteMoz e Informação Pública.",
+    contribution: "Desenvolvi o painel em Laravel e React e integrei as plataformas com o sistema de autenticação criado por um colega.",
+    tech: ["Laravel", "React"],
+    features: ["Gestão de utilizadores", "Estatísticas das plataformas", "Gestão de conteúdos"],
+  },
+  {
+    id: "informacao-publica-tempo", label: "Info Pública", title: "Informação Pública Tempo", type: "Portal de informação",
     short: "Com um colega, criei de raiz o portal de informação pública da Revista Tempo.",
     description: "O portal organiza conteúdos de interesse público para consulta online.",
     contribution: "Criei as páginas em React e implementei a lógica de consulta dos conteúdos em Laravel.",
     tech: ["Laravel", "React", "Tailwind CSS"],
     features: ["Organização e consulta de informação pública", "Navegação pelos conteúdos do portal"],
     url: "https://infopublica.tempo.co.mz/",
-    image: "/portfolio/projects/informacao-publica-tempo/Screenshot%20From%202026-10-08%2013-03-18.png",
+    previews: ["/portfolio/projects/previews/informacao-publica-tempo-1.webp", "/portfolio/projects/previews/informacao-publica-tempo-2.webp"],
     images: ["/portfolio/projects/informacao-publica-tempo/Screenshot%20From%202026-10-08%2013-03-18.png", "/portfolio/projects/informacao-publica-tempo/Screenshot%20From%202026-10-08%2013-04-00.png"],
   },
   {
-    id: "lugarcerto", title: "LugarCerto.co.mz", type: "Marketplace de serviços",
+    id: "klc-marketplace", label: "KLC Market", title: "KLC Marketplace", type: "Marketplace",
+    short: "Corrigi a listagem de produtos e melhorei a forma como as páginas aparecem nas pesquisas e nas redes sociais.",
+    description: "A minha intervenção incluiu melhorias de layout, SEO, desempenho e acessibilidade.",
+    contribution: "Implementei metadados de SEO e Open Graph, integrei as métricas da Meta e corrigi falhas na apresentação dos produtos.",
+    tech: ["Laravel", "Quasar", "Vue.js"],
+    features: ["Revisão do layout", "Correção de problemas", "Melhorias de SEO, desempenho e acessibilidade"],
+    url: "https://klcmarket.shop/",
+    previews: ["/portfolio/projects/previews/klc-marketplace-1.webp", "/portfolio/projects/previews/klc-marketplace-2.webp", "/portfolio/projects/previews/klc-marketplace-3.webp"],
+    images: ["/portfolio/projects/klc-marketplace/Screenshot%20From%202026-10-08%2012-56-40.png", "/portfolio/projects/klc-marketplace/Screenshot%20From%202026-10-08%2012-57-00.png", "/portfolio/projects/klc-marketplace/Screenshot%20From%202026-10-08%2012-57-43.png", "/portfolio/projects/klc-marketplace/Screenshot%20From%202026-10-08%2012-58-00.png"],
+  },
+  {
+    id: "lugarcerto", label: "LugarCerto", title: "LugarCerto.co.mz", type: "Marketplace de serviços",
     short: "Liga clientes a prestadores de serviços para pesquisa, comparação e contratação.",
     description: "A plataforma aproxima clientes e prestadores de serviços.",
     contribution: "Personalizei o tema, traduzi componentes para português e criei as páginas da plataforma.",
@@ -48,55 +78,23 @@ export const projects: Project[] = [
     url: "https://lugarcerto.co.mz/",
   },
   {
-    id: "klc-marketplace", title: "KLC Marketplace", type: "Marketplace",
-    short: "Corrigi a listagem de produtos e melhorei a forma como as páginas aparecem nas pesquisas e nas redes sociais.",
-    description: "A minha intervenção incluiu melhorias de layout, SEO, desempenho e acessibilidade.",
-    contribution: "Implementei metadados de SEO e Open Graph, integrei as métricas da Meta e corrigi falhas na apresentação dos produtos.",
-    tech: ["Laravel", "Quasar", "Vue.js"],
-    features: ["Revisão do layout", "Correção de problemas", "Melhorias de SEO, desempenho e acessibilidade"],
-    url: "https://klcmarket.shop/",
-    image: "/portfolio/projects/klc-marketplace/Screenshot%20From%202026-10-08%2012-56-40.png",
-    images: ["/portfolio/projects/klc-marketplace/Screenshot%20From%202026-10-08%2012-56-40.png", "/portfolio/projects/klc-marketplace/Screenshot%20From%202026-10-08%2012-57-00.png", "/portfolio/projects/klc-marketplace/Screenshot%20From%202026-10-08%2012-57-43.png", "/portfolio/projects/klc-marketplace/Screenshot%20From%202026-10-08%2012-58-00.png"],
-  },
-  {
-    id: "precos-baixos", title: "PrecosBaixos.co.mz", type: "Comércio eletrónico",
+    id: "precos-baixos", label: "Preços Baixos", title: "PrecosBaixos.co.mz", type: "Comércio eletrónico",
     short: "Geri o catálogo da loja online, incluindo a actualização dos produtos e das respectivas imagens.",
     description: "Plataforma de comércio eletrónico baseada em WordPress e WooCommerce.",
     contribution: "Participei no desenvolvimento da loja e na manutenção do catálogo em WooCommerce.",
     tech: ["WordPress", "WooCommerce"],
     features: ["Catálogo de produtos", "Gestão de encomendas", "Funcionalidades de comércio eletrónico"],
     url: "https://precosbaixos.co.mz/",
-    image: "/portfolio/projects/precos-baixos/PB.png", images: ["/portfolio/projects/precos-baixos/PB.png"],
+    previews: ["/portfolio/projects/previews/precos-baixos-1.webp"],
+    images: ["/portfolio/projects/precos-baixos/PB.png"],
   },
   {
-    id: "versalmovie", title: "VersalMovie", type: "Aplicação móvel",
-    short: "Criei uma aplicação móvel para pesquisar filmes e séries, ver trailers e guardar favoritos.",
-    description: "O VersalMovie consulta o catálogo do TMDB e apresenta informação sobre filmes e séries.",
-    contribution: "Desenvolvi a aplicação em React Native e integrei a API do TMDB para obter os dados dos filmes e das séries.",
-    tech: ["React Native"],
-    features: ["Pesquisa de filmes e séries", "Detalhes e elenco", "Consulta de trailers", "Gestão de favoritos"],
-    image: "/portfolio/projects/versalmovie/Screenshot%20From%202026-10-08%2012-49-11.png",
-    images: ["/portfolio/projects/versalmovie/Screenshot%20From%202026-10-08%2012-49-11.png", "/portfolio/projects/versalmovie/Screenshot%20From%202026-10-08%2012-49-29.png", "/portfolio/projects/versalmovie/Screenshot%20From%202026-10-08%2012-49-50.png", "/portfolio/projects/versalmovie/Screenshot%20From%202026-10-08%2012-50-07.png"],
-  },
-  {
-    id: "sistema-estaleiro", title: "Sistema de Gestão de Estaleiro", type: "Sistema de gestão",
+    id: "sistema-estaleiro", label: "Estaleiro", title: "Sistema de Gestão de Estaleiro", type: "Sistema de gestão",
     short: "Projecto académico na UEM para gerir a produção de blocos e pavês, o stock e as vendas de um estaleiro.",
     description: "O sistema reúne áreas de gestão de estaleiros de materiais de construção.",
     tech: ["Java", "Hibernate"],
     features: ["Produção e matérias-primas", "Stock e vendas", "Clientes e colaboradores", "Relatórios"],
   },
-];
-
-export const primaryTechnologyGroups = [
-  { label: "Desenvolvimento web", items: ["Laravel", "React", "PHP", "JavaScript", "TypeScript"] },
-  { label: "Dados e ferramentas", items: ["MySQL", "PostgreSQL", "Docker", "Git"] },
-];
-
-export const secondaryTechnologyGroups = [
-  { label: "Frontend e mobile", items: ["HTML5", "CSS3", "Bootstrap", "Axios", "React Native", "Vue.js"] },
-  { label: "Backend e dados", items: ["Java", "Python", "SQL", "Oracle", "Hibernate"] },
-  { label: "CMS e plataformas", items: ["WordPress", "WooCommerce", "Microsoft SharePoint"] },
-  { label: "Ferramentas e sistemas", items: ["Postman", "Selenium", "Nginx", "Linux"] },
 ];
 
 export const experience = [

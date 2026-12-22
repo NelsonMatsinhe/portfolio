@@ -29,13 +29,3 @@ export function revealVariants(effect: RevealEffect = "up"): Variants {
     },
   };
 }
-
-export const hoverFrameVariants: Variants = {
-  rest: { scale: 1 },
-  hover: { scale: 1.05, transition: { duration: 0.55, ease: motionEase } },
-};
-
-export const projectFrameVariants: Variants = {
-  rest: { y: 0 },
-  hover: { y: -5, transition: { duration: motionTime.quick, ease: motionEase } },
-};

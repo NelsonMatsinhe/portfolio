@@ -8,7 +8,7 @@ interface ProjectModalProps { project: Project; onClose: () => void; }
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
-  const gallery = project.images?.length ? project.images : project.image ? [project.image] : [];
+  const gallery = project.images ?? [];
   const [activeImage, setActiveImage] = useState(0);
   const reducedMotion = useReducedMotion();
   useEffect(() => {

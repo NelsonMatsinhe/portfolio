@@ -10,7 +10,7 @@ const files = [
     properties: {
       nome: siteInfo.fullName,
       cidade: siteInfo.location,
-      trabalho: "Revista Tempo",
+      especialidade: "Desenvolvimento full-stack",
       curso: "Informática na UEM",
       idiomas: ["Português", "Changana", "Inglês"],
     },
@@ -58,7 +58,7 @@ export default function About() {
         <p className="eyebrow">01 — Perfil</p>
         <h2>Sobre mim<span>.</span></h2>
         <p>Sou o Nelson Alexandre Matsinhe. Estudo Informática na Universidade Eduardo Mondlane e trabalho em desenvolvimento web há mais de três anos.</p>
-        <p>Comecei por criar páginas em WordPress. Na Revista Tempo, ajudei a migrar o portal para Laravel e React. Também escrevi scripts em Python para recolher legislação e em PHP para ligar cada diploma aos que ele cita.</p>
+        <p>Comecei por criar páginas em WordPress. Mais tarde, ajudei a migrar um portal de notícias para Laravel e React. Também escrevi scripts em Python para recolher legislação e em PHP para ligar cada diploma aos que ele cita.</p>
         <p>Fora do trabalho, criei o VersalMovie em React Native para pesquisar filmes e séries e guardar os meus favoritos.</p>
         <a href={siteInfo.social.github} target="_blank" rel="noreferrer" className="text-link">Ver o meu GitHub <FiArrowUpRight /></a>
       </Reveal>

@@ -50,7 +50,7 @@ export default function HeroSection() {
         <div className="hero-copy">
           <p className="eyebrow"><FiTerminal aria-hidden="true" />{siteInfo.role}</p>
           <h1>Nelson<br />Matsinhe<span>.</span></h1>
-          <p className="intro">Na <strong>Revista Tempo</strong>, desenvolvo aplicações web com <strong>Laravel</strong> e <strong>React</strong>.</p>
+          <p className="intro">Crio aplicações <strong>web e móveis</strong>. Já reuni a gestão de <strong>quatro plataformas</strong> num só painel.</p>
           <div className="actions">
             <a className="button primary" href="#work">Ver projectos <FiArrowDown /></a>
             <a className="button secondary" href="/portfolio/cv/Nelson_Matsinhe_CV.pdf" download>Baixar CV <FiDownload /></a>
