@@ -29,7 +29,7 @@ function App() {
             <div className="experience-shell">
               <div className="experience-heading">
                 <Reveal effect="left"><p className="eyebrow">02 — Percurso</p></Reveal>
-                <Reveal effect="left" delayMs={60}><h2>Trabalho em diferentes fases de produtos digitais.</h2><p>Da manutenção de plataformas em uso à implementação de novas funcionalidades.</p></Reveal>
+                <Reveal effect="left" delayMs={60}><h2>Experiência<span>.</span></h2></Reveal>
               </div>
               <div className="experience-list">
               {experience.map((item, index) => (

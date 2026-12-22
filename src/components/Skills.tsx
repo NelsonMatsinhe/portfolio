@@ -10,7 +10,7 @@ export default function Skills() {
       <div className="skills-shell">
       <div className="skills-heading">
         <Reveal effect="left"><p className="eyebrow">03 — Caixa de ferramentas</p></Reveal>
-        <Reveal effect="left" delayMs={60}><h2>Tecnologias com que trabalho.</h2><p>As ferramentas que utilizo para desenvolver, integrar e manter aplicações.</p></Reveal>
+        <Reveal effect="left" delayMs={60}><h2>Tecnologias<span>.</span></h2></Reveal>
       </div>
       <Reveal className="primary-stack" effect="right" delayMs={100}>
         <div className="primary-stack-groups">

@@ -1,147 +1,116 @@
-import { AnimatePresence, m, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
-import { useEffect, useRef, useState } from "react";
-import { motionEase, motionTime } from "../motionSystem";
+import { useRef, useState } from "react";
+import { m, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
+import { FiArrowDown, FiArrowLeft, FiArrowRight, FiArrowUpRight, FiDownload, FiMapPin, FiMenu, FiX } from "react-icons/fi";
+import { siteInfo } from "../data";
 
 const navigation = [
-  { href: "#work", label: "Projetos" },
-  { href: "#experience", label: "Experiência" },
-  { href: "#stack", label: "Tecnologias" },
-  { href: "#about", label: "Perfil" },
-  { href: "#contact", label: "Contacto" },
+  ["#top", "Início"],
+  ["#work", "Projectos"],
+  ["#experience", "Experiência"],
+  ["#stack", "Tecnologias"],
+  ["#about", "Sobre"],
 ];
 
-const rise: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: motionTime.entrance, ease: motionEase } },
-};
+const animals = [
+  { file: "pantera", name: "Pantera negra" },
+  { file: "leao", name: "Leão" },
+  { file: "lobo", name: "Lobo" },
+];
 
-function PortraitFeature({ reducedMotion }: { reducedMotion: boolean | null }) {
+function Header() {
+  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
+
   return (
-    <m.figure
-      className="hero-portrait-feature"
-      initial={reducedMotion ? false : { opacity: 0, scale: 0.97, y: 16 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: reducedMotion ? 0 : motionTime.entrance, ease: motionEase, delay: reducedMotion ? 0 : 0.24 }}
-    >
-      <div className="hero-photo-frame">
-        <img
-          src="/portfolio/Nelson%20Matsinhe%20Programador.webp"
-          alt="Nelson Matsinhe, desenvolvedor Full-Stack"
-          width="4162"
-          height="3264"
-          fetchPriority="high"
-        />
-      </div>
-      <figcaption><span>Nelson Matsinhe</span><span>Maputo, MZ</span></figcaption>
-    </m.figure>
+    <header className="site-header wrap" onKeyDown={(event) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        menu.current?.focus();
+      }
+    }} onBlur={(event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    }}>
+      <a href="#top" className="brand" aria-label="Nelson Matsinhe, início" onClick={() => setOpen(false)}>
+        <img src="/portfolio/favicon.svg" width="75" height="40" alt="" />
+      </a>
+      <button ref={menu} type="button" className="menu-toggle" aria-controls="navigation" aria-expanded={open}
+        aria-label={open ? "Fechar menu" : "Abrir menu"} onClick={() => setOpen(!open)}>
+        {open ? <FiX /> : <FiMenu />}
+      </button>
+      <nav id="navigation" aria-label="Navegação principal" className={open ? "is-open" : ""}>
+        {navigation.map(([href, title]) => (
+          <a href={href} key={href} onClick={() => setOpen(false)}>{title}</a>
+        ))}
+      </nav>
+      <a href="#contact" className="contact-button" onClick={() => setOpen(false)}>Vamos falar <FiArrowUpRight /></a>
+    </header>
   );
 }
 
 export default function HeroSection() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
-  const reducedMotion = useReducedMotion();
-  const heroRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const portraitOffset = useTransform(scrollYProgress, [0, 1], [0, 34]);
-  const sequence: Variants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: reducedMotion ? 0 : 0.11 } },
-  };
-  const entrance: Variants = reducedMotion
-    ? { hidden: { opacity: 1, y: 0 }, visible: { opacity: 1, y: 0 } }
-    : rise;
-
-  useEffect(() => {
-    const sections = navigation.map(({ href }) => document.querySelector(href)).filter((node): node is Element => Boolean(node));
-    if (!sections.length || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) setActiveSection(`#${entry.target.id}`);
-      }
-    }, { rootMargin: "-38% 0px -52% 0px" });
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+  const [current, setCurrent] = useState(0);
+  const reduced = useReducedMotion();
+  const pointer = useMotionValue(0);
+  const x = useSpring(pointer, { stiffness: 80, damping: 24 });
+  const touchStart = useRef<number | null>(null);
+  const change = (step: number) => setCurrent(index => (index + step + animals.length) % animals.length);
 
   return (
-    <section ref={heroRef} id="top" className="hero-shell">
-      <header className="site-header">
-        <a href="#top" className="site-brand" aria-label="Nelson Matsinhe, início">
-          <span className="brand-monogram">NM</span>
-          <span>Nelson Matsinhe<small>Desenvolvedor Full-Stack</small></span>
-        </a>
-        <m.button
-          className="mobile-menu-toggle"
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="primary-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-          whileTap={reducedMotion ? undefined : { scale: 0.96 }}
-          transition={{ duration: motionTime.quick, ease: motionEase }}
-        >
-          {menuOpen ? "Fechar" : "Menu"}
-        </m.button>
-        <nav className="primary-navigation" aria-label="Navegação principal">
-          {navigation.map((item) => (
-            <m.a key={item.href} href={item.href} aria-current={activeSection === item.href ? "location" : undefined} onClick={() => setMenuOpen(false)}>
-              {item.label}
-              <AnimatePresence initial={false}>
-              {activeSection === item.href && <m.span key={activeSection} className="navigation-indicator" initial={reducedMotion ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} exit={reducedMotion ? undefined : { scaleX: 0 }} transition={{ duration: reducedMotion ? 0 : motionTime.quick, ease: motionEase }} />}
-              </AnimatePresence>
-            </m.a>
+    <section id="top" className="hero" aria-label="Apresentação"
+      onPointerMove={event => {
+        if (!reduced && event.pointerType === "mouse") pointer.set((event.clientX / window.innerWidth - 0.5) * 22);
+      }}
+      onPointerLeave={() => pointer.set(0)}>
+      <Header />
+      <m.div className="wildlife" style={{ x: reduced ? 0 : x }}
+        onTouchStart={event => { touchStart.current = event.touches[0].clientX; }}
+        onTouchEnd={event => {
+          if (touchStart.current === null) return;
+          const distance = event.changedTouches[0].clientX - touchStart.current;
+          if (Math.abs(distance) > 48) change(distance < 0 ? 1 : -1);
+          touchStart.current = null;
+        }}>
+        {animals.map(({ file, name }, index) => (
+          <img key={file} className={index === current ? "active" : ""} src={`/portfolio/animais/${file}.webp`}
+            alt={name} aria-hidden={current !== index} fetchPriority={index === 0 ? "high" : "low"} draggable="false" />
+        ))}
+        {!reduced && <div className="sparks" aria-hidden="true">
+          {Array.from({ length: 34 }, (_, i) => (
+            <i key={i} style={{ left: (i * 37 % 100) + "%", top: (i * 63 % 100) + "%",
+              animationDelay: -(i * 0.77) + "s", animationDuration: 5 + i % 6 + "s" }} />
           ))}
-        </nav>
-        <AnimatePresence initial={false}>
-          {menuOpen && (
-            <m.nav
-              id="primary-navigation"
-              className="mobile-navigation"
-              aria-label="Navegação móvel"
-              initial={{ height: 0, opacity: 0, y: -8 }}
-              animate={{ height: "auto", opacity: 1, y: 0 }}
-              exit={{ height: 0, opacity: 0, y: -8 }}
-              transition={{ duration: reducedMotion ? 0 : motionTime.quick, ease: motionEase }}
-              style={{ overflow: "hidden" }}
-            >
-              {navigation.map((item) => (
-                <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}<span aria-hidden="true">↗</span></a>
-              ))}
-            </m.nav>
-          )}
-        </AnimatePresence>
-      </header>
-
-      <div className="hero-layout">
-        <m.div className="hero-copy" variants={sequence} initial={reducedMotion ? false : "hidden"} animate="visible">
-          <m.p variants={entrance} className="hero-overline"><span className="status-dot" /> Maputo, Moçambique <span className="overline-divider">/</span> Desenvolvimento web</m.p>
-          <h1 className="hero-title">
-            <span className="hero-title-line"><m.span variants={entrance}>Nelson Alexandre</m.span></span>
-            <span className="hero-title-line hero-title-offset"><m.span variants={entrance}>Matsinhe<span className="hero-title-period">.</span></m.span></span>
-          </h1>
-          <m.p variants={entrance} className="hero-role">Desenvolvedor <em>Full-Stack</em></m.p>
-          <m.p variants={entrance} className="hero-intro">Desenvolvo aplicações web e modernizo plataformas com Laravel, React e PHP.</m.p>
-          <m.div variants={entrance} className="hero-actions">
-            <m.a className="button button-bright" href="#work" whileHover={reducedMotion ? undefined : { y: -3 }} whileTap={reducedMotion ? undefined : { scale: 0.98 }} transition={{ duration: motionTime.quick, ease: motionEase }}>Explorar projetos <span aria-hidden="true">↘</span></m.a>
-            <m.a className="button button-outline" href="#contact" whileHover={reducedMotion ? undefined : { y: -3 }} whileTap={reducedMotion ? undefined : { scale: 0.98 }} transition={{ duration: motionTime.quick, ease: motionEase }}>Contactar-me <span aria-hidden="true">↗</span></m.a>
-          </m.div>
-          <m.div variants={entrance} className="hero-stack-note" aria-label="Tecnologias principais">
-            <span>Stack principal</span><strong>Laravel</strong><i>·</i><strong>React</strong><i>·</i><strong>PHP</strong><i>·</i><strong>JavaScript</strong>
-          </m.div>
-        </m.div>
-
-        <div className="hero-visual">
-          <m.div className="hero-orbit hero-orbit-one" aria-hidden="true" initial={reducedMotion ? false : { opacity: 0, scale: 0.88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reducedMotion ? 0 : motionTime.entrance, delay: reducedMotion ? 0 : 0.1, ease: motionEase }} />
-          <m.div className="hero-orbit hero-orbit-two" aria-hidden="true" initial={reducedMotion ? false : { opacity: 0, scale: 0.92, rotate: -8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: reducedMotion ? 0 : motionTime.entrance, delay: reducedMotion ? 0 : 0.18, ease: motionEase }} />
-          <div className="hero-coordinate" aria-hidden="true"><span>MAPUTO</span><span>MOÇAMBIQUE</span></div>
-          <m.div className="hero-parallax" style={{ y: reducedMotion ? 0 : portraitOffset }}>
-            <PortraitFeature reducedMotion={reducedMotion} />
-          </m.div>
-          <span className="hero-visual-tag" aria-hidden="true">Construir · Iterar · Melhorar</span>
+        </div>}
+      </m.div>
+      <div className="hero-main wrap">
+        <div className="hero-copy">
+          <p className="eyebrow">{siteInfo.role}</p>
+          <h1>Nelson<br />Matsinhe<span>.</span></h1>
+          <p className="intro">Desenvolvo aplicações web e modernizo plataformas com <strong>Laravel</strong>, <strong>React</strong> e <strong>PHP</strong>.</p>
+          <div className="actions">
+            <a className="button primary" href="#work">Ver projectos <FiArrowDown /></a>
+            <a className="button secondary" href="/portfolio/cv/Nelson_Matsinhe_CV.pdf" download>Baixar CV <FiDownload /></a>
+          </div>
         </div>
       </div>
-      <a href="#work" className="hero-scroll-cue"><span className="scroll-line" aria-hidden="true" /> Descer para explorar</a>
-      <span className="hero-index" aria-hidden="true">PORTFÓLIO <b>2026</b></span>
+      <div className="hero-bottom wrap">
+        <div className="socials">
+          <a href={siteInfo.social.github} target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
+          <a href={siteInfo.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedinIn /></a>
+          <a href={siteInfo.social.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>
+          <span className="location"><FiMapPin />{siteInfo.location}</span>
+        </div>
+        <div className="carousel" role="group" aria-label="Escolher animal">
+          <span className="slide-count" aria-live="polite" aria-atomic="true">
+            <span className="sr-only">{animals[current].name}, </span>
+            <b>0{current + 1}</b>
+            <span className="track"><i style={{ width: `${100 / animals.length}%`, transform: `translateX(${current * 100}%)` }} /></span>
+            <span className="sr-only">de </span>0{animals.length}
+          </span>
+          <button type="button" aria-label="Animal anterior" onClick={() => change(-1)}><FiArrowLeft /></button>
+          <button type="button" aria-label="Animal seguinte" onClick={() => change(1)}><FiArrowRight /></button>
+        </div>
+      </div>
     </section>
   );
 }

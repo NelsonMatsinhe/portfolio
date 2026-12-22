@@ -5,7 +5,7 @@ export default function Contact() {
   return (
     <section id="contact" className="contact-section">
       <div className="contact-shell">
-      <Reveal effect="scale" delayMs={60}><p className="eyebrow">05 — Próximo passo</p><h2>Vamos conversar<span>.</span></h2></Reveal>
+      <Reveal effect="scale" delayMs={60}><p className="eyebrow">05 — Contacto</p><h2>Vamos conversar<span>.</span></h2></Reveal>
       <Reveal effect="up" className="contact-layout" delayMs={100}>
         <p>Aberto a oportunidades de trabalho, colaboração técnica e projectos de desenvolvimento web.</p>
         <div className="contact-links">
