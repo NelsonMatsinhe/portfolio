@@ -57,9 +57,9 @@ export default function About() {
       <Reveal effect="left" className="about-detail">
         <p className="eyebrow">01 — Perfil</p>
         <h2>Sobre mim<span>.</span></h2>
-        <p>Sou o Nelson Alexandre Matsinhe. Estudo Informática na Universidade Eduardo Mondlane e trabalho em desenvolvimento web há mais de três anos.</p>
-        <p>Comecei por criar páginas em WordPress. Mais tarde, ajudei a migrar um portal de notícias para Laravel e React. Também escrevi scripts em Python para recolher legislação e em PHP para ligar cada diploma aos que ele cita.</p>
-        <p>Fora do trabalho, criei o VersalMovie em React Native para pesquisar filmes e séries e guardar os meus favoritos.</p>
+        <p>Ajudo empresas a transformar necessidades reais em produtos digitais úteis. Como programador full-stack, desenvolvo plataformas web e aplicações móveis, integro sistemas e automatizo tarefas para simplificar o trabalho das equipas.</p>
+        <p>Ao longo de mais de três anos, trabalhei em portais, marketplaces e ferramentas internas. Entre os desafios que resolvi estão a migração de um portal editorial para Laravel e React, um painel que reúne quatro plataformas e a recolha automática de legislação com Python.</p>
+        <p>Também criei o VersalMovie, uma aplicação móvel em React Native para pesquisar filmes e séries e guardar favoritos. Estudo Informática na Universidade Eduardo Mondlane, o que complementa a experiência prática que trago aos projectos.</p>
         <a href={siteInfo.social.github} target="_blank" rel="noreferrer" className="text-link">Ver o meu GitHub <FiArrowUpRight /></a>
       </Reveal>
       <Reveal effect="right"><ProfileCode /></Reveal>
