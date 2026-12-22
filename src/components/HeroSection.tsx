@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import Portrait from "./Portrait";
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
-import { FiArrowDown, FiCode, FiTerminal, FiArrowUpRight, FiDownload, FiMapPin, FiMenu, FiX } from "react-icons/fi";
+import { FiArrowDown, FiCode, FiTerminal, FiLayout, FiServer, FiSmartphone, FiArrowUpRight, FiDownload, FiMapPin, FiMenu, FiX } from "react-icons/fi";
 import { siteInfo } from "../data";
 
 const navigation = [
@@ -50,10 +50,23 @@ export default function HeroSection() {
         <div className="hero-copy">
           <p className="eyebrow"><FiTerminal aria-hidden="true" />{siteInfo.role}</p>
           <h1>Nelson<br />Matsinhe<span>.</span></h1>
-          <p className="intro">Crio aplicações <strong>web e móveis</strong>. Já reuni a gestão de <strong>quatro plataformas</strong> num só painel.</p>
+          <dl className="hero-skills" aria-label="Competências principais">
+            <div>
+              <dt><FiLayout aria-hidden="true" />Frontend</dt>
+              <dd>React · TypeScript · Vue.js</dd>
+            </div>
+            <div>
+              <dt><FiServer aria-hidden="true" />Backend</dt>
+              <dd>PHP · Laravel · APIs REST</dd>
+            </div>
+            <div>
+              <dt><FiSmartphone aria-hidden="true" />Mobile</dt>
+              <dd>React Native</dd>
+            </div>
+          </dl>
           <div className="actions">
             <a className="button primary" href="#work">Ver projectos <FiArrowDown /></a>
-            <a className="button secondary" href="/portfolio/cv/Nelson_Matsinhe_CV.pdf" download>Baixar CV <FiDownload /></a>
+            <a className="button secondary" href={siteInfo.cv} download>Baixar CV <FiDownload /></a>
           </div>
         </div>
         <Portrait />

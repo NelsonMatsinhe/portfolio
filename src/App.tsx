@@ -4,8 +4,7 @@ import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import Reveal from "./components/Reveal";
-import { experience } from "./data";
+import Experience from "./components/Experience";
 import { LazyMotion, domAnimation, m, useReducedMotion, useScroll, useSpring } from "motion/react";
 
 function ScrollProgress() {
@@ -26,26 +25,7 @@ function App() {
           <HeroSection />
           <About />
           <Projects />
-          <section id="experience" className="experience-section">
-            <div className="experience-shell">
-              <div className="experience-heading">
-                <Reveal effect="left"><p className="eyebrow">03 — Percurso</p></Reveal>
-                <Reveal effect="left" delayMs={60}><h2>Experiência<span>.</span></h2></Reveal>
-              </div>
-              <div className="experience-list">
-              {experience.map((item, index) => (
-                <Reveal key={item.company + item.period} effect={index % 2 === 0 ? "right" : "left"} delayMs={index * 40}>
-                  <article className="experience-item">
-                    <span className="experience-index">{String(index + 1).padStart(2, "0")}</span>
-                    <div className="experience-employer"><h3>{item.company}</h3><p>{item.role}</p></div>
-                    <p className="experience-summary">{item.summary}</p>
-                    <p className="experience-period">{item.period}</p>
-                  </article>
-                </Reveal>
-              ))}
-              </div>
-            </div>
-          </section>
+          <Experience />
           <Skills />
           <Contact />
         </main>

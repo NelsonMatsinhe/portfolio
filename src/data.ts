@@ -3,6 +3,7 @@ export const siteInfo = {
   fullName: "Nelson Alexandre Matsinhe",
   role: "Desenvolvedor Full-Stack",
   location: "Maputo, Moçambique",
+  cv: "/portfolio/cv/Nelson_Matsinhe_CV.pdf",
   email: "nelson.a.matsinhe@gmail.com",
   phone: "+258 845 013 839",
   social: {
@@ -99,19 +100,58 @@ export const projects: Project[] = [
 
 export const experience = [
   {
-    company: "Revista Tempo, Lda", role: "Desenvolvedor Web", period: "Dezembro de 2025 — Presente",
-    summary: "Criei um painel em Laravel e React para gerir utilizadores, estatísticas e conteúdos de quatro plataformas da Tempo.",
+    company: "Revista Tempo, Lda",
+    role: "Desenvolvedor Web",
+    period: "Dez 2025 — Presente",
+    work: [
+      "Migrei artigos e legislação de WordPress para Laravel e criei páginas de consulta em React.",
+      "Reuni a gestão de conteúdos, utilizadores e estatísticas de quatro plataformas num único painel.",
+      "Automatizei a recolha de legislação e a ligação entre diplomas que se citam.",
+    ],
+    tools: ["Laravel", "React", "TypeScript", "PostgreSQL", "Python"],
   },
   {
-    company: "KLC Tecnologia e Inovação, Lda", role: "Colaborador de Desenvolvimento", period: "Junho de 2025 — Dezembro de 2025",
-    summary: "Desenvolvi protótipos e corrigi falhas no KLC Marketplace com Laravel e Vue.js.",
+    company: "KLC Tecnologia e Inovação, Lda",
+    role: "Colaborador de Desenvolvimento",
+    period: "Jun 2025 — Dez 2025",
+    work: [
+      "Corrigi falhas na listagem de produtos do KLC Marketplace.",
+      "Configurei os títulos, as descrições e as pré-visualizações dos produtos para pesquisas e partilhas nas redes sociais.",
+      "Integrei a ferramenta de análise da Meta para acompanhar a utilização do marketplace.",
+    ],
+    tools: ["Laravel", "Vue.js", "Quasar", "Open Graph"],
   },
   {
-    company: "Startup-Tecal Consultoria", role: "Desenvolvedor Web e Gestor de Website", period: "2024 — 2025",
-    summary: "Criei o site institucional em WordPress e tratei do domínio, do alojamento e das cópias de segurança.",
+    company: "GrowIT · LugarCerto",
+    role: "Desenvolvedor Web",
+    period: "Jul 2025 — Set 2025",
+    work: [
+      "Personalizei o tema do LugarCerto, uma plataforma que liga clientes a prestadores de serviços.",
+      "Traduzi os componentes do tema para português.",
+      "Criei páginas, defini a disposição dos conteúdos e preparei as imagens.",
+    ],
+    tools: ["WordPress", "HTML", "CSS"],
   },
   {
-    company: "GrowIT", role: "Gestor de Conteúdo e Desenvolvimento Web", period: "2022 — 2024",
-    summary: "Ajudei a criar o site da Fundação da UEM e geri o catálogo da loja PrecosBaixos.co.mz.",
+    company: "Startup-Tecal Consultoria",
+    role: "Desenvolvedor Web e Gestor de Website",
+    period: "Mar 2024 — Abr 2025",
+    work: [
+      "Desenvolvi e publiquei o site institucional em WordPress.",
+      "Registei o domínio e configurei o alojamento e o certificado de segurança.",
+      "Assegurei as actualizações e as cópias de segurança do site.",
+    ],
+    tools: ["WordPress", "SSL", "Alojamento web"],
+  },
+  {
+    company: "GrowIT",
+    role: "Gestor de Conteúdo e Desenvolvedor Web",
+    period: "2022 — 2024",
+    work: [
+      "Criei páginas para o site da Fundação da Universidade Eduardo Mondlane em colaboração com a equipa.",
+      "Geri os produtos e as imagens da loja PrecosBaixos.co.mz.",
+      "Preparei propostas de sites e de uma intranet em SharePoint.",
+    ],
+    tools: ["WordPress", "WooCommerce", "SharePoint"],
   },
 ];
