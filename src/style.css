@@ -58,7 +58,9 @@ svg { flex-shrink: 0 }
   background: #090909eF;
   border-bottom: 1px solid var(--rule);
   backdrop-filter: blur(16px);
+  transition: background-color .25s;
 }
+.site-header.is-scrolled { background: #090909; backdrop-filter: none }
 .brand { width: clamp(60px, 5.1vw, 88px) }
 .brand:hover { transform: skew(-8deg) }
 nav { position: absolute; left: 50%; transform: translateX(-50%); gap: clamp(22px, 3vw, 55px) }

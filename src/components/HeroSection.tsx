@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Portrait from "./Portrait";
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 import { FiArrowDown, FiCode, FiTerminal, FiLayout, FiServer, FiSmartphone, FiArrowUpRight, FiDownload, FiMapPin, FiMenu, FiX } from "react-icons/fi";
@@ -14,10 +14,18 @@ const navigation = [
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 0);
   const menu = useRef<HTMLButtonElement>(null);
 
+  useEffect(() => {
+    const updateScroll = () => setScrolled(window.scrollY > 0);
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    return () => window.removeEventListener("scroll", updateScroll);
+  }, []);
+
   return (
-    <header className="site-header wrap" onKeyDown={(event) => {
+    <header className={`site-header wrap${scrolled ? " is-scrolled" : ""}`} onKeyDown={(event) => {
       if (event.key === "Escape" && open) {
         setOpen(false);
         menu.current?.focus();
