@@ -52,13 +52,12 @@ svg { flex-shrink: 0 }
 .site-header {
   position: fixed;
   inset: 0 0 auto;
-  z-index: 8;
+  z-index: 7;
   margin-inline: 0;
   padding: clamp(24px, 4svh, 48px) var(--gutter);
   background: #090909eF;
   border-bottom: 1px solid var(--rule);
   backdrop-filter: blur(16px);
-  transition: background-color .25s;
 }
 .site-header.is-scrolled { background: #090909; backdrop-filter: none }
 .brand { width: clamp(60px, 5.1vw, 88px) }

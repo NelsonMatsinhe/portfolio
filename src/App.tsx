@@ -1,3 +1,4 @@
+import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
 import About from "./components/About";
 import Skills from "./components/Skills";
@@ -21,6 +22,7 @@ function App() {
       <div id="page">
         <ScrollProgress />
         <a className="skip-link" href="#main-content">Avançar para o conteúdo</a>
+        <Header />
         <main id="main-content">
           <HeroSection />
           <About />
