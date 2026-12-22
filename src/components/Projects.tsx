@@ -17,7 +17,7 @@ export default function Projects() {
   return (
     <section id="work" className="section-shell work-section">
       <div className="work-heading">
-        <Reveal effect="left"><p className="eyebrow">01 — Trabalho seleccionado</p></Reveal>
+        <Reveal effect="left"><p className="eyebrow">02 — Trabalho seleccionado</p></Reveal>
         <Reveal effect="up" delayMs={60} className="work-heading-main"><h2>Projectos<span>.</span></h2></Reveal>
       </div>
       <div className="project-list featured-project-list">

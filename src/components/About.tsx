@@ -1,19 +1,68 @@
-import Reveal from "./Reveal";
+import { useState } from "react";
+import { FiArrowUpRight, FiCode, FiTerminal } from "react-icons/fi";
+import { SiTypescript } from "react-icons/si";
 import { siteInfo } from "../data";
+import Reveal from "./Reveal";
+
+const files = [
+  {
+    name: "perfil",
+    properties: {
+      nome: siteInfo.fullName,
+      cidade: siteInfo.location,
+      trabalho: "Revista Tempo",
+      curso: "Informática na UEM",
+      idiomas: ["Português", "Changana", "Inglês"],
+    },
+  },
+  {
+    name: "tecnologias",
+    properties: {
+      frontend: ["React", "TypeScript", "Vue.js"],
+      backend: ["Laravel", "PHP", "Java"],
+      dados: ["PostgreSQL", "MySQL"],
+      mobile: "React Native",
+      automacao: ["Python", "Selenium"],
+    },
+  },
+];
+
+function ProfileCode() {
+  const [active, setActive] = useState(0);
+  const file = files[active];
+  return (
+    <div className="editor">
+      <div className="editor-files" role="group" aria-label="Ficheiros do perfil">
+        {files.map(({ name }, index) => (
+          <button key={name} type="button" aria-pressed={index === active} onClick={() => setActive(index)}>
+            <SiTypescript /> {name}.ts
+          </button>
+        ))}
+      </div>
+      <code aria-live="polite">
+        <span><b>const</b> <em>{file.name}</em> = {"{"}</span>
+        {Object.entries(file.properties).map(([key, value]) => (
+          <span key={key}>{"  "}{key}: <i>{JSON.stringify(value).replace(/","/g, '", "')}</i>,</span>
+        ))}
+        <span>{"}"}</span>
+      </code>
+      <div className="editor-status"><FiTerminal /> TypeScript <FiCode /></div>
+    </div>
+  );
+}
 
 export default function About() {
   return (
     <section id="about" className="about-section wrap">
-      <Reveal effect="left">
-        <img src="/portfolio/Nelson%20Matsinhe%20Programador.webp" alt={siteInfo.fullName} width="4162" height="3264" loading="lazy" />
+      <Reveal effect="left" className="about-detail">
+        <p className="eyebrow">01 — Perfil</p>
+        <h2>Sobre mim<span>.</span></h2>
+        <p>Sou o Nelson Alexandre Matsinhe. Estudo Informática na Universidade Eduardo Mondlane e trabalho em desenvolvimento web há mais de três anos.</p>
+        <p>Comecei por criar páginas em WordPress. Na Revista Tempo, ajudei a migrar o portal para Laravel e React. Também escrevi scripts em Python para recolher legislação e em PHP para ligar cada diploma aos que ele cita.</p>
+        <p>Fora do trabalho, criei o VersalMovie em React Native para pesquisar filmes e séries e guardar os meus favoritos.</p>
+        <a href={siteInfo.social.github} target="_blank" rel="noreferrer" className="text-link">Ver o meu GitHub <FiArrowUpRight /></a>
       </Reveal>
-      <Reveal effect="right" className="about-detail">
-        <p className="eyebrow">04 — Sobre mim</p>
-        <h2>Nelson Matsinhe<span>.</span></h2>
-        <p>Sou desenvolvedor full-stack em Maputo, Moçambique. Trabalho em portais de informação, lojas online e aplicações móveis.</p>
-        <p>Antes de alterar uma plataforma, procuro entender como as pessoas a usam e como a equipa a mantém. É assim que decido onde começar.</p>
-        <a href="#contact" className="text-link">Falar sobre um projecto ↗</a>
-      </Reveal>
+      <Reveal effect="right"><ProfileCode /></Reveal>
     </section>
   );
 }

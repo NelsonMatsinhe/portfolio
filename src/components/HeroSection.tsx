@@ -1,21 +1,15 @@
 import { useRef, useState } from "react";
-import { m, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import Portrait from "./Portrait";
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
-import { FiArrowDown, FiArrowLeft, FiArrowRight, FiArrowUpRight, FiDownload, FiMapPin, FiMenu, FiX } from "react-icons/fi";
+import { FiArrowDown, FiCode, FiTerminal, FiArrowUpRight, FiDownload, FiMapPin, FiMenu, FiX } from "react-icons/fi";
 import { siteInfo } from "../data";
 
 const navigation = [
   ["#top", "Início"],
+  ["#about", "Sobre mim"],
   ["#work", "Projectos"],
   ["#experience", "Experiência"],
   ["#stack", "Tecnologias"],
-  ["#about", "Sobre"],
-];
-
-const animals = [
-  { file: "pantera", name: "Pantera negra" },
-  { file: "leao", name: "Leão" },
-  { file: "lobo", name: "Lobo" },
 ];
 
 function Header() {
@@ -49,49 +43,20 @@ function Header() {
 }
 
 export default function HeroSection() {
-  const [current, setCurrent] = useState(0);
-  const reduced = useReducedMotion();
-  const pointer = useMotionValue(0);
-  const x = useSpring(pointer, { stiffness: 80, damping: 24 });
-  const touchStart = useRef<number | null>(null);
-  const change = (step: number) => setCurrent(index => (index + step + animals.length) % animals.length);
-
   return (
-    <section id="top" className="hero" aria-label="Apresentação"
-      onPointerMove={event => {
-        if (!reduced && event.pointerType === "mouse") pointer.set((event.clientX / window.innerWidth - 0.5) * 22);
-      }}
-      onPointerLeave={() => pointer.set(0)}>
+    <section id="top" className="hero" aria-label="Apresentação">
       <Header />
-      <m.div className="wildlife" style={{ x: reduced ? 0 : x }}
-        onTouchStart={event => { touchStart.current = event.touches[0].clientX; }}
-        onTouchEnd={event => {
-          if (touchStart.current === null) return;
-          const distance = event.changedTouches[0].clientX - touchStart.current;
-          if (Math.abs(distance) > 48) change(distance < 0 ? 1 : -1);
-          touchStart.current = null;
-        }}>
-        {animals.map(({ file, name }, index) => (
-          <img key={file} className={index === current ? "active" : ""} src={`/portfolio/animais/${file}.webp`}
-            alt={name} aria-hidden={current !== index} fetchPriority={index === 0 ? "high" : "low"} draggable="false" />
-        ))}
-        {!reduced && <div className="sparks" aria-hidden="true">
-          {Array.from({ length: 34 }, (_, i) => (
-            <i key={i} style={{ left: (i * 37 % 100) + "%", top: (i * 63 % 100) + "%",
-              animationDelay: -(i * 0.77) + "s", animationDuration: 5 + i % 6 + "s" }} />
-          ))}
-        </div>}
-      </m.div>
       <div className="hero-main wrap">
         <div className="hero-copy">
-          <p className="eyebrow">{siteInfo.role}</p>
+          <p className="eyebrow"><FiTerminal aria-hidden="true" />{siteInfo.role}</p>
           <h1>Nelson<br />Matsinhe<span>.</span></h1>
-          <p className="intro">Desenvolvo aplicações web e modernizo plataformas com <strong>Laravel</strong>, <strong>React</strong> e <strong>PHP</strong>.</p>
+          <p className="intro">Na <strong>Revista Tempo</strong>, desenvolvo aplicações web com <strong>Laravel</strong> e <strong>React</strong>.</p>
           <div className="actions">
             <a className="button primary" href="#work">Ver projectos <FiArrowDown /></a>
             <a className="button secondary" href="/portfolio/cv/Nelson_Matsinhe_CV.pdf" download>Baixar CV <FiDownload /></a>
           </div>
         </div>
+        <Portrait />
       </div>
       <div className="hero-bottom wrap">
         <div className="socials">
@@ -100,16 +65,7 @@ export default function HeroSection() {
           <a href={siteInfo.social.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>
           <span className="location"><FiMapPin />{siteInfo.location}</span>
         </div>
-        <div className="carousel" role="group" aria-label="Escolher animal">
-          <span className="slide-count" aria-live="polite" aria-atomic="true">
-            <span className="sr-only">{animals[current].name}, </span>
-            <b>0{current + 1}</b>
-            <span className="track"><i style={{ width: `${100 / animals.length}%`, transform: `translateX(${current * 100}%)` }} /></span>
-            <span className="sr-only">de </span>0{animals.length}
-          </span>
-          <button type="button" aria-label="Animal anterior" onClick={() => change(-1)}><FiArrowLeft /></button>
-          <button type="button" aria-label="Animal seguinte" onClick={() => change(1)}><FiArrowRight /></button>
-        </div>
+        <a className="profile-link" href="#about"><FiCode /> Mais sobre mim <FiArrowDown /></a>
       </div>
     </section>
   );

@@ -7,7 +7,7 @@ export const siteInfo = {
   phone: "+258 845 013 839",
   social: {
     github: "https://github.com/NelsonMatsinhe",
-    linkedin: "https://linkedin.com/in/nelsonmatsinhe",
+    linkedin: "https://www.linkedin.com/in/nelson-matsinhe/",
     whatsapp: "https://wa.me/258845013839",
   },
 };
@@ -29,10 +29,10 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "informacao-publica-tempo", title: "Informação Pública Tempo", type: "Portal de informação",
-    short: "Portal de consulta de informação pública da Revista Tempo.",
+    short: "Com um colega, criei de raiz o portal de informação pública da Revista Tempo.",
     description: "O portal organiza conteúdos de interesse público para consulta online.",
-    contribution: "Participo no desenvolvimento e na migração do portal editorial.",
-    tech: ["Laravel", "React"],
+    contribution: "Criei as páginas em React e implementei a lógica de consulta dos conteúdos em Laravel.",
+    tech: ["Laravel", "React", "Tailwind CSS"],
     features: ["Organização e consulta de informação pública", "Navegação pelos conteúdos do portal"],
     url: "https://infopublica.tempo.co.mz/",
     image: "/portfolio/projects/informacao-publica-tempo/Screenshot%20From%202026-10-08%2013-03-18.png",
@@ -42,17 +42,17 @@ export const projects: Project[] = [
     id: "lugarcerto", title: "LugarCerto.co.mz", type: "Marketplace de serviços",
     short: "Liga clientes a prestadores de serviços para pesquisa, comparação e contratação.",
     description: "A plataforma aproxima clientes e prestadores de serviços.",
-    contribution: "Participei no desenvolvimento da plataforma.",
-    tech: [],
+    contribution: "Personalizei o tema, traduzi componentes para português e criei as páginas da plataforma.",
+    tech: ["WordPress"],
     features: ["Pesquisa de prestadores", "Comparação de serviços", "Contacto e contratação de prestadores"],
     url: "https://lugarcerto.co.mz/",
   },
   {
     id: "klc-marketplace", title: "KLC Marketplace", type: "Marketplace",
-    short: "Marketplace de comércio eletrónico.",
+    short: "Corrigi a listagem de produtos e melhorei a forma como as páginas aparecem nas pesquisas e nas redes sociais.",
     description: "A minha intervenção incluiu melhorias de layout, SEO, desempenho e acessibilidade.",
-    contribution: "Corrigi problemas e melhorei a usabilidade da plataforma.",
-    tech: [],
+    contribution: "Implementei metadados de SEO e Open Graph, integrei as métricas da Meta e corrigi falhas na apresentação dos produtos.",
+    tech: ["Laravel", "Quasar", "Vue.js"],
     features: ["Revisão do layout", "Correção de problemas", "Melhorias de SEO, desempenho e acessibilidade"],
     url: "https://klcmarket.shop/",
     image: "/portfolio/projects/klc-marketplace/Screenshot%20From%202026-10-08%2012-56-40.png",
@@ -60,9 +60,9 @@ export const projects: Project[] = [
   },
   {
     id: "precos-baixos", title: "PrecosBaixos.co.mz", type: "Comércio eletrónico",
-    short: "Loja online com catálogo de produtos e gestão de encomendas.",
+    short: "Geri o catálogo da loja online, incluindo a actualização dos produtos e das respectivas imagens.",
     description: "Plataforma de comércio eletrónico baseada em WordPress e WooCommerce.",
-    contribution: "Participei no desenvolvimento e na manutenção do catálogo e do fluxo de encomendas.",
+    contribution: "Participei no desenvolvimento da loja e na manutenção do catálogo em WooCommerce.",
     tech: ["WordPress", "WooCommerce"],
     features: ["Catálogo de produtos", "Gestão de encomendas", "Funcionalidades de comércio eletrónico"],
     url: "https://precosbaixos.co.mz/",
@@ -70,9 +70,9 @@ export const projects: Project[] = [
   },
   {
     id: "versalmovie", title: "VersalMovie", type: "Aplicação móvel",
-    short: "Aplicação para pesquisar filmes e séries, consultar trailers e guardar favoritos.",
+    short: "Criei uma aplicação móvel para pesquisar filmes e séries, ver trailers e guardar favoritos.",
     description: "O VersalMovie consulta o catálogo do TMDB e apresenta informação sobre filmes e séries.",
-    contribution: "Desenvolvimento da aplicação e integração com a API do TMDB.",
+    contribution: "Desenvolvi a aplicação em React Native e integrei a API do TMDB para obter os dados dos filmes e das séries.",
     tech: ["React Native"],
     features: ["Pesquisa de filmes e séries", "Detalhes e elenco", "Consulta de trailers", "Gestão de favoritos"],
     image: "/portfolio/projects/versalmovie/Screenshot%20From%202026-10-08%2012-49-11.png",
@@ -80,9 +80,9 @@ export const projects: Project[] = [
   },
   {
     id: "sistema-estaleiro", title: "Sistema de Gestão de Estaleiro", type: "Sistema de gestão",
-    short: "Sistema Java para gerir produção, stock, vendas, clientes e relatórios de estaleiros.",
+    short: "Projecto académico na UEM para gerir a produção de blocos e pavês, o stock e as vendas de um estaleiro.",
     description: "O sistema reúne áreas de gestão de estaleiros de materiais de construção.",
-    tech: ["Java"],
+    tech: ["Java", "Hibernate"],
     features: ["Produção e matérias-primas", "Stock e vendas", "Clientes e colaboradores", "Relatórios"],
   },
 ];
@@ -94,26 +94,26 @@ export const primaryTechnologyGroups = [
 
 export const secondaryTechnologyGroups = [
   { label: "Frontend e mobile", items: ["HTML5", "CSS3", "Bootstrap", "Axios", "React Native", "Vue.js"] },
-  { label: "Backend e dados", items: ["Java", "SQL", "Oracle", "Hibernate"] },
+  { label: "Backend e dados", items: ["Java", "Python", "SQL", "Oracle", "Hibernate"] },
   { label: "CMS e plataformas", items: ["WordPress", "WooCommerce", "Microsoft SharePoint"] },
-  { label: "Ferramentas e sistemas", items: ["Postman", "Nginx", "Linux"] },
+  { label: "Ferramentas e sistemas", items: ["Postman", "Selenium", "Nginx", "Linux"] },
 ];
 
 export const experience = [
   {
     company: "Revista Tempo, Lda", role: "Desenvolvedor Web", period: "Dezembro de 2025 — Presente",
-    summary: "Evolução do portal da Revista Tempo e desenvolvimento de plataformas de informação.",
+    summary: "Criei um painel em Laravel e React para gerir utilizadores, estatísticas e conteúdos de quatro plataformas da Tempo.",
   },
   {
     company: "KLC Tecnologia e Inovação, Lda", role: "Colaborador de Desenvolvimento", period: "Junho de 2025 — Dezembro de 2025",
-    summary: "Prototipagem e desenvolvimento de soluções web para clientes.",
+    summary: "Desenvolvi protótipos e corrigi falhas no KLC Marketplace com Laravel e Vue.js.",
   },
   {
     company: "Startup-Tecal Consultoria", role: "Desenvolvedor Web e Gestor de Website", period: "2024 — 2025",
-    summary: "Desenvolvimento do website institucional e gestão de domínio, alojamento e backups.",
+    summary: "Criei o site institucional em WordPress e tratei do domínio, do alojamento e das cópias de segurança.",
   },
   {
     company: "GrowIT", role: "Gestor de Conteúdo e Desenvolvimento Web", period: "2022 — 2024",
-    summary: "Desenvolvimento web para sites institucionais, lojas WooCommerce e intranets SharePoint.",
+    summary: "Ajudei a criar o site da Fundação da UEM e geri o catálogo da loja PrecosBaixos.co.mz.",
   },
 ];
